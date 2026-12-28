@@ -89,10 +89,10 @@ def set_left_brightness(self, brightness):
 
     self.set_persistence("left", "brightness", int(brightness))
 
-    brightness = int(round(brightness * (255.0 / 100.0)))
+    driver_brightness = int(round(brightness * (255.0 / 100.0)))
 
     with open(driver_path, 'w') as driver_file:
-        driver_file.write(str(brightness))
+        driver_file.write(str(driver_brightness))
 
     # Notify others
     self.send_effect_event('setBrightness', brightness)
@@ -357,10 +357,10 @@ def set_right_brightness(self, brightness):
 
     self.set_persistence("right", "brightness", int(brightness))
 
-    brightness = int(round(brightness * (255.0 / 100.0)))
+    driver_brightness = int(round(brightness * (255.0 / 100.0)))
 
     with open(driver_path, 'w') as driver_file:
-        driver_file.write(str(brightness))
+        driver_file.write(str(driver_brightness))
 
     # Notify others
     self.send_effect_event('setBrightness', brightness)

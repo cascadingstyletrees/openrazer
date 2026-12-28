@@ -35,10 +35,10 @@ def set_charging_brightness(self, brightness):
 
     self.set_persistence("charging", "brightness", int(brightness))
 
-    brightness = int(round(brightness * (255.0 / 100.0)))
+    driver_brightness = int(round(brightness * (255.0 / 100.0)))
 
     with open(driver_path, 'w') as driver_file:
-        driver_file.write(str(brightness))
+        driver_file.write(str(driver_brightness))
 
     # Notify others
     self.send_effect_event('setBrightness', brightness)
@@ -262,10 +262,10 @@ def set_fast_charging_brightness(self, brightness):
 
     self.set_persistence("fast_charging", "brightness", int(brightness))
 
-    brightness = int(round(brightness * (255.0 / 100.0)))
+    driver_brightness = int(round(brightness * (255.0 / 100.0)))
 
     with open(driver_path, 'w') as driver_file:
-        driver_file.write(str(brightness))
+        driver_file.write(str(driver_brightness))
 
     # Notify others
     self.send_effect_event('setBrightness', brightness)
@@ -489,10 +489,10 @@ def set_fully_charged_brightness(self, brightness):
 
     self.set_persistence("fully_charged", "brightness", int(brightness))
 
-    brightness = int(round(brightness * (255.0 / 100.0)))
+    driver_brightness = int(round(brightness * (255.0 / 100.0)))
 
     with open(driver_path, 'w') as driver_file:
-        driver_file.write(str(brightness))
+        driver_file.write(str(driver_brightness))
 
     # Notify others
     self.send_effect_event('setBrightness', brightness)

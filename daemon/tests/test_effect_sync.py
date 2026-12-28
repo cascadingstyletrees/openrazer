@@ -4,9 +4,10 @@ import unittest
 import unittest.mock
 
 import openrazer_daemon.misc.effect_sync
+from openrazer_daemon.dbus_services.dbus_methods.chroma_keyboard import set_brightness
 
 # msg type = effect, arg = orig_device, arg = effect_name, arg.. = arg..
-MSG1 = ('effect', None, 'setBrightness', 255)
+MSG1 = ('effect', None, 'setBrightness', 25.0)
 
 # Static effect message from blackwidow chroma
 MSG2 = ('effect', None, 'setStatic', 255, 255, 0)
@@ -99,9 +100,20 @@ class EffectSyncTest(unittest.TestCase):
         self.assertTrue(self.effect_sync.run_effect.called)
 
         new_msg = self.effect_sync.run_effect.call_args_list[0][0]
-        # Check function is called run_effect('setBrightness', 255)
+        # Check function is called run_effect('setBrightness', 25.0)
         self.assertEqual(new_msg[0], MSG1[2])
         self.assertEqual(new_msg[1], MSG1[3])
+
+    def test_set_brightness_sends_percentage(self):
+        source_device = unittest.mock.Mock()
+        source_device.method_args = {}
+        open_driver_file = unittest.mock.mock_open()
+
+        with unittest.mock.patch('builtins.open', open_driver_file):
+            set_brightness(source_device, 25.0)
+
+        open_driver_file().write.assert_called_once_with('64')
+        source_device.send_effect_event.assert_called_once_with('setBrightness', 25.0)
 
     def test_notify_run_effect(self):
         self.effect_sync.notify(MSG1)

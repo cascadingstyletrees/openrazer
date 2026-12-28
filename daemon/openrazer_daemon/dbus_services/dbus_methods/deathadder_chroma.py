@@ -31,10 +31,10 @@ def set_backlight_brightness(self, brightness):
 
     self.set_persistence("backlight", "brightness", int(brightness))
 
-    brightness = int(round(brightness * (255.0 / 100.0)))
+    driver_brightness = int(round(brightness * (255.0 / 100.0)))
 
     with open(driver_path, 'w') as driver_file:
-        driver_file.write(str(brightness))
+        driver_file.write(str(driver_brightness))
 
     # Notify others
     self.send_effect_event('setBrightness', brightness)
@@ -94,10 +94,10 @@ def set_logo_brightness(self, brightness):
 
     self.set_persistence("logo", "brightness", int(brightness))
 
-    brightness = int(round(brightness * (255.0 / 100.0)))
+    driver_brightness = int(round(brightness * (255.0 / 100.0)))
 
     with open(driver_path, 'w') as driver_file:
-        driver_file.write(str(brightness))
+        driver_file.write(str(driver_brightness))
 
     # Notify others
     self.send_effect_event('setBrightness', brightness)
@@ -131,10 +131,10 @@ def set_scroll_brightness(self, brightness):
 
     self.set_persistence("scroll", "brightness", int(brightness))
 
-    brightness = int(round(brightness * (255.0 / 100.0)))
+    driver_brightness = int(round(brightness * (255.0 / 100.0)))
 
     with open(driver_path, 'w') as driver_file:
-        driver_file.write(str(brightness))
+        driver_file.write(str(driver_brightness))
 
     # Notify others
     self.send_effect_event('setBrightness', brightness)

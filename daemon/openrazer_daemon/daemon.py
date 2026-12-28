@@ -347,6 +347,8 @@ class RazerDaemon(DBusService):
                     self._persistence[device.dbus.storage_name][i + '_colors'] = ' '.join(str(i) for i in device.dbus.zone[i]["colors"])
                     self._persistence[device.dbus.storage_name][i + '_speed'] = str(device.dbus.zone[i]["speed"])
                     self._persistence[device.dbus.storage_name][i + '_wave_dir'] = str(device.dbus.zone[i]["wave_dir"])
+                    if device.dbus.zone[i]["ripple_refresh_rate"] is not None:
+                        self._persistence[device.dbus.storage_name][i + '_ripple_refresh_rate'] = str(device.dbus.zone[i]["ripple_refresh_rate"])
 
         with open(persistence_file, 'w') as cf:
             self._persistence.write(cf)

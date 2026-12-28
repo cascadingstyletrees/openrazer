@@ -13,6 +13,9 @@ import time
 from openrazer_daemon.keyboard import KeyboardColour
 
 
+DEFAULT_REFRESH_RATE = 0.040
+
+
 class RippleEffectThread(threading.Thread):
     """
     Ripple thread.
@@ -27,7 +30,7 @@ class RippleEffectThread(threading.Thread):
         self._parent = parent
 
         self._colour = (0, 255, 0)
-        self._refresh_rate = 0.040
+        self._refresh_rate = DEFAULT_REFRESH_RATE
 
         self._shutdown = False
         self._active = False

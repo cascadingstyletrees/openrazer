@@ -9,6 +9,7 @@ import os
 import types
 import inspect
 import logging
+import math
 import time
 import json
 from typing import Optional
@@ -102,6 +103,7 @@ class RazerDevice(DBusService):
                 "colors": [0, 255, 0, 0, 255, 255, 0, 0, 255],
                 "speed": 1,
                 "wave_dir": 1,
+                "ripple_refresh_rate": None,
             }
 
         # Check for a DPI X only device since they need a Y value of 0
@@ -316,6 +318,14 @@ class RazerDevice(DBusService):
                     except (KeyError, configparser.NoOptionError):
                         self.logger.info("Failed to get " + i + " wave direction from persistence storage, using default.")
 
+                    if i == "backlight":
+                        try:
+                            refresh_rate = self.persistence[self.storage_name].getfloat('backlight_ripple_refresh_rate', raw=True, fallback=None)
+                        except ValueError:
+                            refresh_rate = None
+                        if refresh_rate is not None and math.isfinite(refresh_rate) and refresh_rate >= 0:
+                            self.zone[i]["ripple_refresh_rate"] = refresh_rate
+
         # Initialize battery manager if the device has support
         if 'get_battery' in self.METHODS:
             self._init_battery_manager()
@@ -486,7 +496,7 @@ class RazerDevice(DBusService):
                         elif effect == 'wheel':
                             effect_func(wave_dir)
                         elif effect == 'rippleRandomColour':
-                            # do nothing. this is handled in the ripple manager.
+                            # _RippleKeyboard restores this after setting up its ripple manager.
                             pass
                         else:
                             self.logger.error("%s: Effect requires 1 argument but don't know how to handle it!", self.__class__.__name__)
@@ -497,7 +507,7 @@ class RazerDevice(DBusService):
                         if effect == 'starlightSingle' or effect == 'reactive':
                             effect_func(colors[0], colors[1], colors[2], speed)
                         elif effect == 'ripple':
-                            # do nothing. this is handled in the ripple manager.
+                            # _RippleKeyboard restores this after setting up its ripple manager.
                             pass
                         else:
                             self.logger.error("%s: Effect requires 4 arguments but don't know how to handle it!", self.__class__.__name__)

@@ -7,6 +7,7 @@ import re
 
 from openrazer_daemon.hardware.device_base import RazerDeviceBrightnessSuspend as _RazerDeviceBrightnessSuspend
 from openrazer_daemon.misc.key_event_management import KeyboardKeyManager as _KeyboardKeyManager, GamepadKeyManager as _GamepadKeyManager, OrbweaverKeyManager as _OrbweaverKeyManager
+from openrazer_daemon.misc.ripple_effect import DEFAULT_REFRESH_RATE as _DEFAULT_RIPPLE_REFRESH_RATE
 from openrazer_daemon.misc.ripple_effect import RippleManager as _RippleManager
 
 
@@ -53,17 +54,33 @@ class _RippleKeyboard(_MacroKeyboard):
 
         self.ripple_manager = _RippleManager(self, self._device_number)
 
-        # we need to set the effect to ripple (if needed) after the ripple manager has started
-        # otherwise it doesn't work
-        if self.zone["backlight"]["effect"] == "ripple" or self.zone["backlight"]["effect"] == "rippleRandomColour":
-            effect_func_name = 'set' + self.capitalize_first_char(self.zone["backlight"]["effect"])
-            effect_func = getattr(self, effect_func_name, None)
+        if self.config.getboolean('Startup', 'restore_persistence'):
+            self._restore_ripple_effect()
 
-            if effect_func is not None:
-                if effect_func_name == 'setRipple':
-                    effect_func(self.zone["backlight"]["colors"][0], self.zone["backlight"]["colors"][1], self.zone["backlight"]["colors"][2], self.ripple_manager._ripple_thread._refresh_rate)
-                elif effect_func_name == 'setRippleRandomColour':
-                    effect_func(self.ripple_manager._ripple_thread._refresh_rate)
+    def restore_effect(self):
+        super().restore_effect()
+        # The base constructor can call this before the manager has started.
+        if hasattr(self, 'ripple_manager'):
+            self._restore_ripple_effect()
+
+    def _restore_ripple_effect(self):
+        backlight = self.zone["backlight"]
+        effect = backlight["effect"]
+        if effect not in ("ripple", "rippleRandomColour"):
+            return
+
+        effect_func = getattr(self, 'set' + self.capitalize_first_char(effect), None)
+        if effect_func is None:
+            return
+
+        refresh_rate = backlight["ripple_refresh_rate"]
+        if refresh_rate is None:
+            refresh_rate = _DEFAULT_RIPPLE_REFRESH_RATE
+
+        if effect == "ripple":
+            effect_func(*backlight["colors"][:3], refresh_rate)
+        else:
+            effect_func(refresh_rate)
 
     def _close(self):
         super()._close()

@@ -616,7 +616,7 @@ def set_ripple_effect(self, red, green, blue, refresh_rate):
     :type blue: int
 
     :param refresh_rate: Refresh rate
-    :type refresh_rate: int
+    :type refresh_rate: float
     """
     self.logger.debug("DBus call set_ripple_effect")
 
@@ -625,6 +625,7 @@ def set_ripple_effect(self, red, green, blue, refresh_rate):
 
     # remember effect
     self.set_persistence("backlight", "effect", 'ripple')
+    self.set_persistence("backlight", "ripple_refresh_rate", float(refresh_rate))
     self.zone["backlight"]["colors"][0:3] = int(red), int(green), int(blue)
 
 
@@ -634,7 +635,7 @@ def set_ripple_effect_random_colour(self, refresh_rate):
     Set the daemon to serve a ripple effect of random colours
 
     :param refresh_rate: Refresh rate
-    :type refresh_rate: int
+    :type refresh_rate: float
     """
     self.logger.debug("DBus call set_ripple_effect")
 
@@ -643,6 +644,7 @@ def set_ripple_effect_random_colour(self, refresh_rate):
 
     # remember effect
     self.set_persistence("backlight", "effect", 'rippleRandomColour')
+    self.set_persistence("backlight", "ripple_refresh_rate", float(refresh_rate))
 
 
 @endpoint('razer.device.lighting.chroma', 'setStarlightRandom', in_sig='y')

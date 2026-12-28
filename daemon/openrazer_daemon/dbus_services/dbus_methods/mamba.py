@@ -301,7 +301,7 @@ def available_dpi(self):
 @endpoint('razer.device.misc', 'setPollRate', in_sig='q')
 def set_poll_rate(self, rate):
     """
-    Set the polling rate on the device, Takes in 4 bytes big-endian
+    Set the polling rate on the device
 
     :param rate: Poll rate
     :type rate: int
@@ -313,11 +313,10 @@ def set_poll_rate(self, rate):
 
     driver_path = self.get_driver_path('poll_rate')
 
-    # remember poll rate
-    self.poll_rate = rate
-
     with open(driver_path, 'w') as driver_file:
         driver_file.write(str(rate))
+
+    self.poll_rate = rate
 
 
 @endpoint('razer.device.misc', 'getPollRate', out_sig='i')

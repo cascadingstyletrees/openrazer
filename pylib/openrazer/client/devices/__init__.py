@@ -227,7 +227,7 @@ class RazerDevice(object):
 
         if self.has('dpi'):
             self._dbus_interfaces['dpi'] = _dbus.Interface(self._dbus, "razer.device.dpi")
-        if self.has('battery'):
+        if self._has_feature('razer.device.power'):
             self._dbus_interfaces['power'] = _dbus.Interface(self._dbus, "razer.device.power")
         if self.has('game_mode_led'):
             self._dbus_interfaces['game_mode_led'] = _dbus.Interface(self._dbus, "razer.device.led.gamemode")
@@ -449,7 +449,7 @@ class RazerDevice(object):
 
         :param idle_time: the time in seconds
         """
-        if self.has('battery'):
+        if self.has('set_idle_time'):
             self._dbus_interfaces['power'].setIdleTime(idle_time)
         else:
             raise NotImplementedError()
@@ -461,7 +461,7 @@ class RazerDevice(object):
         :return: Number of seconds before this device goes into powersave
                  (60-900)
         """
-        if self.has('battery'):
+        if self.has('get_idle_time'):
             return int(self._dbus_interfaces['power'].getIdleTime())
         else:
             raise NotImplementedError()
@@ -473,7 +473,7 @@ class RazerDevice(object):
         :param threshold: Battery threshold as a percentage
         :type threshold: int
         """
-        if self.has('battery'):
+        if self.has('set_low_battery_threshold'):
             self._dbus_interfaces['power'].setLowBatteryThreshold(threshold)
         else:
             raise NotImplementedError()
@@ -484,7 +484,7 @@ class RazerDevice(object):
 
         :return: Battery threshold as a percentage
         """
-        if self.has('battery'):
+        if self.has('get_low_battery_threshold'):
             return int(self._dbus_interfaces['power'].getLowBatteryThreshold())
         else:
             raise NotImplementedError()
